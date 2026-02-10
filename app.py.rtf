@@ -1,0 +1,75 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 import streamlit as st\
+import pandas as pd\
+\
+# Configuration de la page\
+st.set_page_config(page_title="Quiz \'c9conomie - Chapitre 4", layout="wide")\
+\
+# Initialisation du stockage des r\'e9ponses (en m\'e9moire pour la session)\
+if 'results' not in st.session_state:\
+    st.session_state.results = []\
+\
+st.title("\uc0\u55356 \u57235  Quiz : D\'e9veloppement Durable & RSE")\
+st.write("R\'e9pondez aux questions sur votre smartphone.")\
+\
+# --- INTERFACE \'c9L\'c8VE ---\
+with st.form("quiz_form"):\
+    nom_eleve = st.text_input("Votre Nom et Pr\'e9nom :")\
+    \
+    q1 = st.radio(\
+        "1. Quand une ressource renouvelable est-elle in\'e9puisable ?",\
+        ["Si elle est extraite en masse", "Si pr\'e9l\'e8vement < r\'e9g\'e9n\'e9ration", "Si c'est du p\'e9trole", "Si c'est industriel"]\
+    )\
+    \
+    q2 = st.radio(\
+        "2. D\'e9finition du d\'e9veloppement durable (Brundtland) :",\
+        ["Croissance illimit\'e9e", "Besoins actuels sans compromettre le futur", "Interdiction d'industrie", "\'c9conomie lin\'e9aire"]\
+    )\
+\
+    q3 = st.radio(\
+        "3. Objectif de l'\'e9conomie circulaire :",\
+        ["Extraire plus", "Plus de d\'e9chets", "Recycler et r\'e9utiliser", "Usage unique"]\
+    )\
+\
+    q4 = st.radio(\
+        "4. Que signifie le mod\'e8le C-to-C ?",\
+        ["Entreprise vers salari\'e9", "Particulier vers particulier (ex: Airbnb)", "\'c9tat vers citoyen", "Bourse de valeurs"]\
+    )\
+\
+    q5 = st.radio(\
+        "5. Mesure sacs plastiques au Luxembourg :",\
+        ["Gratuit\'e9 obligatoire", "Interdiction totale", "Fin de la gratuit\'e9 (usage unique)", "Remplacement par du p\'e9trole"]\
+    )\
+\
+    submitted = st.form_submit_button("Envoyer mes r\'e9ponses")\
+    \
+    if submitted:\
+        if nom_eleve:\
+            # Enregistrement des donn\'e9es\
+            reponse = \{\
+                "\'c9l\'e8ve": nom_eleve,\
+                "Q1": q1, "Q2": q2, "Q3": q3, "Q4": q4, "Q5": q5\
+            \}\
+            st.session_state.results.append(reponse)\
+            st.success("Tes r\'e9ponses ont \'e9t\'e9 envoy\'e9es \'e0 l'enseignant !")\
+        else:\
+            st.error("N'oublie pas d'entrer ton nom !")\
+\
+# --- INTERFACE ENSEIGNANT (Masqu\'e9e par d\'e9faut ou en bas de page) ---\
+st.markdown("---")\
+with st.expander("\uc0\u55357 \u56522  Tableau de bord Enseignant (R\'e9sultats)"):\
+    if st.session_state.results:\
+        df = pd.DataFrame(st.session_state.results)\
+        st.write(df)\
+        \
+        # Option pour t\'e9l\'e9charger les r\'e9sultats en CSV\
+        csv = df.to_csv(index=False).encode('utf-16')\
+        st.download_button("T\'e9l\'e9charger les r\'e9sultats (Excel/CSV)", data=csv, file_name="resultats_quiz.csv")\
+    else:\
+        st.info("En attente des r\'e9ponses des \'e9l\'e8ves...")}
